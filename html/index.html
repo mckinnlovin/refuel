@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud" class="hud hidden">
+        <div class="hud-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20h9V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v15Z"/>
+                <path d="M13 8h2.5a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V9l-2-2"/>
+                <path d="M14.5 12.5h3"/>
+                <path d="M4 20h9"/>
+            </svg>
+        </div>
+        <div class="hud-copy">
+            <div class="hud-top"><span id="hud-label">FUEL</span><b id="hud-speed">0</b><span id="hud-unit">MPH</span></div>
+            <div class="hud-bar"><i id="hud-bar"></i></div>
+            <div class="hud-bottom"><span id="hud-percent">0%</span><span id="hud-litres">0 / 0 L</span></div>
+        </div>
+    </div>
+
+    <div id="prompt" class="prompt hidden">
+        <span class="prompt-key" id="prompt-key">E</span>
+        <div class="prompt-copy">
+            <b id="prompt-text">Refuel vehicle</b>
+            <small id="prompt-sub">Gas station</small>
+        </div>
+    </div>
+
+    <div id="panel-layer" class="panel-layer hidden">
+        <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Fuel pump">
+            <div class="panel-glow"></div>
+
+            <header class="panel-head">
+                <div class="brand">
+                    <div class="brand-mark">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 20h9V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v15Z"/>
+                            <path d="M13 8h2.5a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V9l-2-2"/>
+                            <path d="M14.5 12.5h3"/>
+                            <path d="M4 20h9"/>
+                        </svg>
+                    </div>
+                    <div class="brand-copy">
+                        <span class="brand-kicker" id="brand">SAN ANDREAS FUEL</span>
+                        <h1 id="station">Fuel Station</h1>
+                    </div>
+                </div>
+                <div class="head-actions">
+                    <span class="status-pill"><i></i>PUMP ONLINE</span>
+                    <button class="icon-btn" id="close-btn" aria-label="Close pump">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <nav class="tabs" id="tabs" aria-label="Fuel mode">
+                <button class="tab active" data-tab="vehicle" id="tab-vehicle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v-4l2-5h10l2 5v4"/><path d="M3 16h18"/><path d="M7 16v2M17 16v2"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>
+                    Vehicle
+                </button>
+                <button class="tab" data-tab="can" id="tab-can">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8z"/><path d="M7 7h10v13H7z"/><path d="M10 11h4"/><path d="M17 9l3 2v5"/></svg>
+                    Jerry can
+                </button>
+            </nav>
+
+            <div class="panel-body">
+                <section class="fuel-card" id="fuel-card">
+                    <div class="ring-wrap">
+                        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52"></circle>
+                        </svg>
+                        <div class="ring-center">
+                            <span id="fuel-big">0</span>
+                            <small>%</small>
+                        </div>
+                    </div>
+                    <div class="fuel-meta">
+                        <span class="eyebrow" id="fuel-eyebrow">VEHICLE</span>
+                        <h2 id="vehicle-name">No vehicle</h2>
+                        <span class="plate" id="vehicle-plate">—</span>
+                        <div class="litre-row"><b id="litres">0.0</b><span>/</span><span id="capacity">0</span><small>L</small></div>
+                    </div>
+                </section>
+
+                <section class="amount-card" id="amount-card">
+                    <div class="section-head">
+                        <span>FUEL AMOUNT</span>
+                        <em id="available">0 L available</em>
+                    </div>
+
+                    <div class="presets" id="presets">
+                        <button data-amount="10">10 L</button>
+                        <button data-amount="25">25 L</button>
+                        <button data-amount="50">50 L</button>
+                        <button data-fill="1">Fill tank</button>
+                    </div>
+
+                    <div class="slider-wrap">
+                        <input type="range" id="amount-slider" min="1" max="50" step="0.1" value="20">
+                        <div class="slider-labels">
+                            <span>1 L</span>
+                            <strong id="selected-litres">20 L</strong>
+                            <span id="slider-max">50 L</span>
+                        </div>
+                    </div>
+
+                    <div class="summary">
+                        <div><span>FUEL</span><b id="unit-price">Unleaded 95</b></div>
+                        <div class="summary-total"><span>TOTAL</span><b id="total">Complimentary</b></div>
+                    </div>
+                </section>
+
+                <section class="empty-card hidden" id="empty-can">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8z"/><path d="M7 7h10v13H7z"/><path d="M10 11h4"/><path d="M17 9l3 2v5"/></svg>
+                    </div>
+                    <span class="eyebrow">JERRY CAN</span>
+                    <h2>No can on you</h2>
+                    <p>Pick up a complimentary 20 litre jerry can from this pump.</p>
+                </section>
+
+                <div class="error hidden" id="error"></div>
+            </div>
+
+            <footer class="panel-foot">
+                <span class="foot-note" id="foot-note">Engine off · vehicle within reach</span>
+                <div class="foot-actions">
+                    <button class="btn ghost" id="cancel-btn">Cancel</button>
+                    <button class="btn primary" id="start-btn">
+                        <span id="start-label">Start refueling</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="progress-layer" class="progress-layer hidden">
+        <div class="progress-card">
+            <div class="progress-ring-wrap">
+                <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                    <circle class="ring-fill" id="progress-ring" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="ring-center">
+                    <span id="progress-percent">0</span>
+                    <small>%</small>
+                </div>
+            </div>
+            <div class="progress-copy">
+                <span class="eyebrow" id="progress-kicker">REFUELING</span>
+                <h2 id="progress-title">Refueling</h2>
+                <p id="progress-sub">0.0 L dispensed</p>
+                <div class="progress-bar"><i id="progress-bar"></i></div>
+                <div class="progress-stats">
+                    <span><b id="progress-added">0.0</b> L added</span>
+                    <span id="progress-target">0.0 L</span>
+                </div>
+                <span class="progress-hint" id="progress-hint">E to cancel</span>
+                <button class="btn ghost small hidden" id="progress-cancel">Cancel refueling</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
